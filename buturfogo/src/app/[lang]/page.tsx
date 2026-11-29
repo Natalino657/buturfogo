@@ -7,6 +7,7 @@ import { Hero } from "@/components/Hero";
 import { IntroSection } from "@/components/IntroSection";
 import { Navbar } from "@/components/Navbar";
 import { PhotoCredits } from "@/components/PhotoCredits";
+import { StaysSection } from "@/components/StaysSection";
 import { StructuredData } from "@/components/StructuredData";
 import { ToursByDestination } from "@/components/ToursByDestination";
 import { TransfersSection } from "@/components/TransfersSection";
@@ -44,6 +45,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <IntroSection dict={dict.intro} />
         <TransfersSection locale={lang} dict={dict} />
         <ToursByDestination locale={lang} dict={dict} />
+        <StaysSection locale={lang} dict={dict} />
         <AboutSection dict={dict.about} />
         <ContactSection
           dict={dict.contact}

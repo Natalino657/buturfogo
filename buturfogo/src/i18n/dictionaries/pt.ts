@@ -1,6 +1,7 @@
 import type { ChapterId } from "@/data/chapters";
 import type { DestinationId } from "@/data/destinations";
 import type { PhotoId } from "@/data/photos";
+import type { RoomId, StayId } from "@/data/stays";
 import type {
   DurationId,
   ExperienceId,
@@ -78,6 +79,7 @@ export const pt = {
     home: "Início",
     tours: "Passeios",
     transfers: "Transfers",
+    stays: "Alojamento",
     about: "Sobre nós",
     contact: "Contactos",
     openMenu: "Abrir menu",
@@ -299,6 +301,57 @@ export const pt = {
       title: "Créditos das fotografias",
       note: "Fotografias do Wikimedia Commons, redimensionadas e convertidas para WebP. Autores e licenças Creative Commons:",
     },
+  },
+
+  /* ---------------------------------------------------------------- Stays */
+
+  /** Partner accommodation (see data/stays.ts). */
+  stays: {
+    title: "Onde ficar",
+    description:
+      "Conheça os nossos parceiros de alojamento na Ilha do Fogo. Contacte-os diretamente e conte com a BUTURFOGO para os transfers e passeios.",
+    ask: "Pedir informações",
+    photoSoon: "Fotografia em breve",
+    /** Sent to the place itself, naming BUTURFOGO as the referral. Placeholder: {name}. */
+    whatsappMessage:
+      "Olá {name}! Encontrei o vosso contacto no site da *BUTURFOGO Transfers & Tours* e gostaria de informações sobre o alojamento.\n\nDatas:\nN.º de pessoas:",
+    gallery: {
+      /** Placeholder: {name}. */
+      name: "Fotografias de {name}",
+      previous: "Fotografia anterior",
+      next: "Fotografia seguinte",
+      /** Placeholders: {current}, {total}. */
+      counter: "Fotografia {current} de {total}",
+    },
+    rooms: {
+      livingRoom: "Sala",
+      diningRoom: "Sala de jantar",
+      kitchen: "Cozinha",
+      bedroom: "Quarto",
+      workspace: "Zona de trabalho",
+      detail: "Pormenor",
+    } satisfies Record<RoomId, string>,
+    items: {
+      caboRico: {
+        location: "São Filipe",
+        description:
+          "A família Del Valle trocou o sonho americano por uma vida tranquila na ilha e recebe hóspedes nos seus Airbnbs e villas.",
+        highlights: ["Gestão familiar", "Villas privadas", "Pequeno-almoço"],
+      },
+      casaHelena: {
+        location: "Portela · Chã das Caldeiras",
+        description:
+          "Casas de pedra dentro da caldeira, aos pés do Pico do Fogo. Um bom ponto de partida para explorar Chã das Caldeiras.",
+        highlights: ["Casas de pedra", "Varanda", "Estacionamento gratuito"],
+      },
+    } satisfies Record<
+      StayId,
+      {
+        location: string;
+        description: string;
+        highlights: readonly string[];
+      }
+    >,
   },
 
   /** Company story; do not add names, dates or certifications. */

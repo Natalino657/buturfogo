@@ -7,18 +7,22 @@ type WhatsAppUrlOptions = {
   locale?: Locale;
   /** Custom pre-filled message; overrides the locale's default message. */
   message?: string;
+  /** Another number (e.g. a partner's), digits only. Defaults to BUTURFOGO's. */
+  phone?: string;
 };
 
 /**
- * Builds a wa.me link to the BUTURFOGO WhatsApp number with a pre-filled message.
+ * Builds a wa.me link with a pre-filled message, to BUTURFOGO unless another
+ * number is given.
  * Server-side helper: reads the dictionaries, so call it in Server Components
  * and pass the resulting URL to Client Components.
  */
 export function getWhatsAppUrl({
   locale = defaultLocale,
   message,
+  phone = siteConfig.whatsapp.phone,
 }: WhatsAppUrlOptions = {}): string {
   const text = message ?? getDictionary(locale).booking.whatsappMessage;
 
-  return `https://wa.me/${siteConfig.whatsapp.phone}?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 }
