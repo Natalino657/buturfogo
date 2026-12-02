@@ -11,6 +11,7 @@ export const en: Dictionary = {
     home: "Home",
     tours: "Tours",
     transfers: "Transfers",
+    stays: "Stays",
     about: "About us",
     contact: "Contact",
     openMenu: "Open menu",
@@ -248,6 +249,47 @@ export const en: Dictionary = {
     credits: {
       title: "Photo credits",
       note: "Photos from Wikimedia Commons, resized and converted to WebP. Authors and Creative Commons licences:",
+    },
+  },
+
+  stays: {
+    title: "Where to stay",
+    description:
+      "Meet our accommodation partners on Fogo Island. Contact them directly and count on BUTURFOGO for transfers and tours.",
+    ask: "Ask for details",
+    photoSoon: "Photo coming soon",
+    whatsappMessage:
+      "Hello {name}! I found your contact on the *BUTURFOGO Transfers & Tours* website and would like information about your accommodation.\n\nDates:\nNumber of people:",
+    gallery: {
+      name: "Photos of {name}",
+      previous: "Previous photo",
+      next: "Next photo",
+      counter: "Photo {current} of {total}",
+    },
+    rooms: {
+      livingRoom: "Living room",
+      diningRoom: "Dining room",
+      kitchen: "Kitchen",
+      bedroom: "Bedroom",
+      workspace: "Workspace",
+      detail: "Detail",
+      exterior: "Outside",
+      terrace: "Terrace",
+      bathroom: "Bathroom",
+    },
+    items: {
+      caboRico: {
+        location: "São Filipe",
+        description:
+          "The Del Valle family traded the American dream for a peaceful life on the island and hosts guests in their Airbnbs and villas.",
+        highlights: ["Family-run", "Private villas", "Breakfast"],
+      },
+      casaHelena: {
+        location: "Portela · Chã das Caldeiras",
+        description:
+          "Stone houses inside the caldera, at the foot of Pico do Fogo. A good base for exploring Chã das Caldeiras.",
+        highlights: ["Stone houses", "Balcony", "Free parking"],
+      },
     },
   },
 

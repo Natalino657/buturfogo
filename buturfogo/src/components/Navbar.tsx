@@ -18,6 +18,7 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { cn } from "@/lib/utils";
 
 const { navigation } = siteConfig;
 
@@ -86,7 +87,11 @@ export function Navbar({ lang, dict, whatsappUrl }: NavbarProps) {
             <Link
               key={item.href}
               href={item.href}
-              className="min-w-[4.5rem] whitespace-nowrap xl:min-w-20 text-center text-sm font-medium text-cream/80 transition-colors hover:text-lava"
+              className={cn(
+                "min-w-[4.5rem] whitespace-nowrap xl:min-w-20 text-center text-sm font-medium text-cream/80 transition-colors hover:text-lava",
+                // The logo already leads home: drop the link where space is tight.
+                item.key === "home" && "hidden xl:block"
+              )}
             >
               {dict.navigation[item.key]}
             </Link>

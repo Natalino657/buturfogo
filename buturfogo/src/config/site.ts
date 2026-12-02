@@ -1,4 +1,12 @@
-export type SectionKey = "home" | "tours" | "transfers" | "about" | "contact";
+import { visibleStays } from "@/data/stays";
+
+export type SectionKey =
+  | "home"
+  | "tours"
+  | "transfers"
+  | "stays"
+  | "about"
+  | "contact";
 
 export type NavigationItem = {
   key: SectionKey;
@@ -35,6 +43,10 @@ export const siteConfig = {
     { key: "home", href: "#inicio" },
     { key: "transfers", href: "#transfers" },
     { key: "tours", href: "#passeios" },
+    // Listed only when the section has something to show.
+    ...(visibleStays.length > 0
+      ? [{ key: "stays", href: "#alojamento" } as const]
+      : []),
     { key: "about", href: "#sobre" },
     { key: "contact", href: "#contactos" },
   ] satisfies readonly NavigationItem[],
