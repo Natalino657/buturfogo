@@ -15,7 +15,10 @@ export type RoomId =
   | "kitchen"
   | "bedroom"
   | "workspace"
-  | "detail";
+  | "detail"
+  | "exterior"
+  | "terrace"
+  | "bathroom";
 
 export type StayPhoto = {
   /** Path under /public. */
@@ -61,27 +64,61 @@ const caboRicoRooms: readonly [string, RoomId][] = [
   ["21", "workspace"],
 ];
 
+/** [file number, room] for public/images/stays/casa-helena/. */
+const casaHelenaRooms: readonly [string, RoomId][] = [
+  ["01", "exterior"],
+  ["02", "exterior"],
+  ["03", "exterior"],
+  ["04", "exterior"],
+  ["05", "exterior"],
+  ["06", "terrace"],
+  ["07", "bedroom"],
+  ["08", "bedroom"],
+  ["09", "bedroom"],
+  ["10", "bedroom"],
+  ["11", "bedroom"],
+  ["12", "bedroom"],
+  ["13", "bedroom"],
+  ["14", "bedroom"],
+  ["15", "bedroom"],
+  ["16", "bedroom"],
+  ["17", "bedroom"],
+  ["18", "bathroom"],
+  ["19", "bathroom"],
+  ["20", "bathroom"],
+  ["21", "bathroom"],
+  ["22", "bathroom"],
+];
+
+/** Photos in public/images/stays/<folder>/<folder>-<number>.webp. */
+function toPhotos(
+  folder: string,
+  list: readonly [string, RoomId][],
+): StayPhoto[] {
+  return list.map(([number, room]) => ({
+    src: `/images/stays/${folder}/${folder}-${number}.webp`,
+    room,
+  }));
+}
+
 export const stays: readonly Stay[] = [
   {
     id: "caboRico",
     name: "Cabo Rico Airbnb & Villas",
     instagram: "https://www.instagram.com/caborico_airbnbvillas/",
     whatsapp: "2385930150",
-    photos: caboRicoRooms.map(([number, room]) => ({
-      src: `/images/stays/cabo-rico/cabo-rico-${number}.webp`,
-      room,
-    })),
-    published: false,
+    photos: toPhotos("cabo-rico", caboRicoRooms),
+    published: true,
   },
   {
     id: "casaHelena",
     name: "Casa Helena",
     whatsapp: "2389895896",
-    photos: [],
-    published: false,
+    photos: toPhotos("casa-helena", casaHelenaRooms),
+    published: true,
   },
 ];
 
 export const visibleStays = stays.filter(
-  (stay) => stay.published || process.env.NODE_ENV !== "production"
+  (stay) => stay.published || process.env.NODE_ENV !== "production",
 );

@@ -273,6 +273,9 @@ export const en: Dictionary = {
       bedroom: "Bedroom",
       workspace: "Workspace",
       detail: "Detail",
+      exterior: "Outside",
+      terrace: "Terrace",
+      bathroom: "Bathroom",
     },
     items: {
       caboRico: {

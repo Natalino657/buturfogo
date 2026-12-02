@@ -330,6 +330,9 @@ export const pt = {
       bedroom: "Quarto",
       workspace: "Zona de trabalho",
       detail: "Pormenor",
+      exterior: "Exterior",
+      terrace: "Esplanada",
+      bathroom: "Casa de banho",
     } satisfies Record<RoomId, string>,
     items: {
       caboRico: {
